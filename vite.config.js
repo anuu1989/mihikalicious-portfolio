@@ -80,12 +80,16 @@ export default defineConfig({
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: false,
-    minify: 'esbuild',
-    rollupOptions: {
+    // Vite's newer default drops iPhones and iPads below iOS 16.4
+    target: ['es2020', 'chrome87', 'edge88', 'firefox78', 'safari14'],
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom'],
-          icons: ['react-icons']
+        // React changes less often than the site, so browsers can keep it cached
+        codeSplitting: {
+          groups: [
+            { name: 'vendor', test: /node_modules\/(react|react-dom|scheduler)\// },
+            { name: 'icons', test: /node_modules\/react-icons\// }
+          ]
         }
       }
     }
