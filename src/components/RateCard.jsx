@@ -1,38 +1,26 @@
-import { FaInstagram, FaVideo, FaCamera, FaImage } from 'react-icons/fa'
+import { FaArrowRight } from 'react-icons/fa'
+import site from '../data/site'
 import './RateCard.css'
 
-const RateCard = () => {
-  const rates = [
-    { icon: <FaCamera />, service: 'Instagram Post', price: 'AUD $100' },
-    { icon: <FaVideo />, service: 'Instagram Reel', price: 'AUD $150' },
-    { icon: <FaInstagram />, service: 'Instagram Story', price: 'AUD $80' },
-    { icon: <FaImage />, service: 'Carousel Post', price: 'AUD $120' },
-    { icon: <FaVideo />, service: 'Product Unboxing', price: 'AUD $120' },
-    { icon: <FaInstagram />, service: 'Content Bundle', price: 'AUD $350' }
-  ]
-
+const RateCard = ({ onEnquire }) => {
   return (
-    <section id="rates" className="rate-card">
-      <div className="rate-container">
-        <div className="rate-header">
-          <p className="rate-label">RATES</p>
-          <h2 className="rate-title">Content Creation</h2>
+    <section id="rates" className="rates section">
+      <div className="wrap">
+        <div className="rates-header">
+          <h2 className="section-title">Rates</h2>
+          <p className="rates-note">{site.ratesNote} Choose a service to start your message.</p>
         </div>
-
-        <div className="rates-grid">
-          {rates.map((rate, index) => (
-            <div key={index} className="rate-item">
-              <div className="rate-icon">{rate.icon}</div>
-              <h3 className="rate-service">{rate.service}</h3>
-              <p className="rate-price">{rate.price}</p>
-            </div>
+        <ul className="rates-list">
+          {site.rates.map(({ service, price }) => (
+            <li key={service}>
+              <button type="button" className="rate-row" onClick={() => onEnquire(service)}>
+                <span className="rate-service">{service}</span>
+                <span className="rate-price">{price}</span>
+                <span className="rate-arrow"><FaArrowRight aria-hidden="true" /></span>
+              </button>
+            </li>
           ))}
-        </div>
-
-        <div className="rate-footer">
-          <p>Custom packages available • Usage rights included</p>
-          <a href="#contact" className="rate-cta">Get in Touch</a>
-        </div>
+        </ul>
       </div>
     </section>
   )

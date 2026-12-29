@@ -1,37 +1,28 @@
+import site from '../data/site'
+import { instagramUrl } from '../data/derived'
 import './Footer.css'
 
 const Footer = () => {
   return (
     <footer className="footer">
-      <div className="footer-container">
-        <div className="footer-content">
-          <p className="footer-copyright">© 2026 Mihikalicious. All rights reserved.</p>
-          <p className="footer-credit">
+      <div className="wrap footer-inner">
+        <p className="footer-name">
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          © {new Date().getFullYear()} {site.name}. All rights reserved.
+        </p>
+        <p>
+          <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
+            @{site.contact.instagram}
+          </a>
+        </p>
+        {site.credit && (
+          <p>
             Created by{' '}
-            <a
-              href="https://anuragvaidhya.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-link"
-            >
-              anuragvaidhya.com
+            <a href={site.credit.url} target="_blank" rel="noopener noreferrer">
+              {site.credit.label}
             </a>
           </p>
-        </div>
-        <div className="footer-social">
-          <p>
-            Follow{' '}
-            <a
-              href="https://www.instagram.com/mihikalicious/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-link"
-            >
-              @mihikalicious
-            </a>{' '}
-            on Instagram
-          </p>
-        </div>
+        )}
       </div>
     </footer>
   )

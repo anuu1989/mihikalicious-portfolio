@@ -1,46 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{language}}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Mihikalicious - Melbourne Content Creator specializing in UGC, family lifestyle, toys, dining, beauty & wellness. Open to brand collaborations." />
-    <meta name="keywords" content="content creator, UGC, Instagram influencer, Melbourne, family lifestyle, brand collaborations" />
-    <meta name="author" content="Mihikalicious" />
-    
-    <!-- Open Graph / Facebook -->
+    <!-- Values in double braces come from src/data/site.js -->
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="author" content="{{name}}" />
+    <meta name="theme-color" content="{{background}}" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mihikalicious.co/" />
-    <meta property="og:title" content="Mihikalicious | Content Creator" />
-    <meta property="og:description" content="Melbourne Content Creator specializing in UGC & family lifestyle content" />
-    <meta property="og:image" content="https://mihikalicious.co/og-image.jpg" />
-    
-    <!-- Twitter -->
+    <meta property="og:url" content="{{url}}/" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:image" content="{{url}}/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://mihikalicious.co/" />
-    <meta name="twitter:title" content="Mihikalicious | Content Creator" />
-    <meta name="twitter:description" content="Melbourne Content Creator specializing in UGC & family lifestyle content" />
-    <meta name="twitter:image" content="https://mihikalicious.co/og-image.jpg" />
-    
-    <!-- Favicon -->
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
-    
-    <title>Mihikalicious | Content Creator</title>
-    
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBBKJ8XYRJ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-GBBKJ8XYRJ', {
-        page_path: window.location.pathname,
-      });
-    </script>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

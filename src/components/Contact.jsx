@@ -1,9 +1,15 @@
-import { useState } from 'react'
-import { FaInstagram, FaCheckCircle, FaExclamationCircle } from 'react-icons/fa'
+import { useEffect, useRef, useState } from 'react'
+import { FaCheckCircle, FaExclamationCircle } from 'react-icons/fa'
+import site from '../data/site'
+import { instagramUrl } from '../data/derived'
 import { trackFormSubmit, trackExternalLink } from '../hooks/useAnalytics'
 import './Contact.css'
 
-const Contact = () => {
+const { email, instagram, location, web3formsKey } = site.contact
+
+const Contact = ({ enquiry }) => {
+  const messageRef = useRef(null)
+  const prefillRef = useRef('')
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -11,6 +17,19 @@ const Contact = () => {
   })
   const [status, setStatus] = useState({ type: '', message: '' })
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // Start the message for the service picked in the rate card, without overwriting typed text
+  useEffect(() => {
+    if (!enquiry) return
+    const previous = prefillRef.current
+    const prefill = `Hi ${site.contactName}, I'd like to talk about: ${enquiry.service}.\n\n`
+    prefillRef.current = prefill
+    setFormData((data) =>
+      data.message === '' || data.message === previous ? { ...data, message: prefill } : data
+    )
+    document.getElementById('contact').scrollIntoView()
+    messageRef.current.focus({ preventScroll: true })
+  }, [enquiry])
 
   const handleChange = (e) => {
     setFormData({
@@ -32,13 +51,13 @@ const Contact = () => {
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          access_key: '4773c1cb-f778-41f6-aa73-faf493d52d98',
+          access_key: web3formsKey,
           name: formData.name,
           email: formData.email,
           message: formData.message,
-          subject: `New message from ${formData.name} - Mihikalicious Portfolio`,
-          from_name: 'Mihikalicious Portfolio',
-          to_email: 'pinaki.kashyap1988@gmail.com'
+          subject: `New message from ${formData.name} - ${site.name} Portfolio`,
+          from_name: `${site.name} Portfolio`,
+          to_email: email
         })
       })
 
@@ -54,10 +73,10 @@ const Contact = () => {
       } else {
         throw new Error('Form submission failed')
       }
-    } catch (error) {
+    } catch {
       setStatus({
         type: 'error',
-        message: 'Something went wrong. Please email me directly.'
+        message: `Your message was not sent. Please try again, or email ${email}.`
       })
       trackFormSubmit('contact_form', false)
     } finally {
@@ -66,94 +85,93 @@ const Contact = () => {
   }
 
   const handleInstagramClick = () => {
-    trackExternalLink('https://www.instagram.com/mihikalicious/', 'Instagram Link - Contact')
+    trackExternalLink(instagramUrl, 'Instagram Link - Contact')
   }
 
   return (
-    <section id="contact" className="contact">
-      <div className="contact-split">
-        <div className="contact-left">
-          <p className="contact-label">CONTACT</p>
-          <h2 className="contact-title">Let's Collaborate</h2>
-          
-          <div className="contact-info">
-            <div className="info-item">
-              <span className="info-label">EMAIL</span>
-              <a href="mailto:pinaki.kashyap1988@gmail.com" className="info-value">
-                pinaki.kashyap1988@gmail.com
-              </a>
+    <section id="contact" className="contact section">
+      <div className="wrap contact-grid">
+        <div>
+          <h2 className="section-title">Let's work together</h2>
+          <dl className="contact-info">
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${email}`}>{email}</a>
+              </dd>
             </div>
-            
-            <div className="info-item">
-              <span className="info-label">INSTAGRAM</span>
-              <a 
-                href="https://www.instagram.com/mihikalicious/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="info-value"
-                onClick={handleInstagramClick}
-              >
-                @mihikalicious
-              </a>
+            <div>
+              <dt>Instagram</dt>
+              <dd>
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleInstagramClick}
+                >
+                  @{instagram}
+                </a>
+              </dd>
             </div>
-            
-            <div className="info-item">
-              <span className="info-label">LOCATION</span>
-              <span className="info-value">Melbourne, Australia</span>
+            <div>
+              <dt>Location</dt>
+              <dd>{location}</dd>
             </div>
-          </div>
+          </dl>
         </div>
-        
-        <div className="contact-right">
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <input
-              type="text"
-              name="name"
-              placeholder="Your Name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              disabled={isSubmitting}
-            />
-            <input
-              type="email"
-              name="email"
-              placeholder="Your Email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              disabled={isSubmitting}
-            />
-            <textarea
-              name="message"
-              placeholder="Your Message"
-              rows="6"
-              value={formData.message}
-              onChange={handleChange}
-              required
-              disabled={isSubmitting}
-            ></textarea>
-            
-            {status.message && (
-              <div className={`form-status ${status.type}`}>
-                {status.type === 'success' ? (
-                  <FaCheckCircle size={18} />
-                ) : (
-                  <FaExclamationCircle size={18} />
-                )}
-                <span>{status.message}</span>
-              </div>
-            )}
 
-            <button 
-              type="submit" 
-              className="submit-button"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? 'Sending...' : 'Send Message'}
-            </button>
-          </form>
-        </div>
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <label htmlFor="contact-name">Your name</label>
+          <input
+            id="contact-name"
+            type="text"
+            name="name"
+            autoComplete="name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+            disabled={isSubmitting}
+          />
+          <label htmlFor="contact-email">Your email</label>
+          <input
+            id="contact-email"
+            type="email"
+            name="email"
+            autoComplete="email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+            disabled={isSubmitting}
+          />
+          <label htmlFor="contact-message">Your message</label>
+          <textarea
+            id="contact-message"
+            ref={messageRef}
+            name="message"
+            rows="6"
+            value={formData.message}
+            onChange={handleChange}
+            required
+            disabled={isSubmitting}
+          />
+
+          <div role="status">
+            {status.message && (
+              <p className={`form-status form-status--${status.type}`}>
+                {status.type === 'success' ? (
+                  <FaCheckCircle aria-hidden="true" />
+                ) : (
+                  <FaExclamationCircle aria-hidden="true" />
+                )}
+                {status.message}
+              </p>
+            )}
+          </div>
+
+          <button type="submit" className="button" disabled={isSubmitting}>
+            {isSubmitting ? 'Sending...' : 'Send message'}
+          </button>
+        </form>
       </div>
     </section>
   )

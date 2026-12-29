@@ -1,4 +1,6 @@
-# Mihikalicious Portfolio 🌟
+<img src="brand/logo-mark.svg" alt="Mihikalicious logo" width="96">
+
+# Mihikalicious Portfolio
 
 A modern, elegant portfolio website for Mihikalicious - Melbourne Mum showcasing family lifestyle content, brand collaborations, and creative work.
 
@@ -6,10 +8,11 @@ A modern, elegant portfolio website for Mihikalicious - Melbourne Mum showcasing
 
 ## ✨ Features
 
-- **Modern Design**: Clean, minimalist interface with elegant Bodoni Moda typography
+- **Modern Design**: Neutral portfolio layout set in Familjen Grotesk
+- **Reusable**: All personal content, colours and metadata live in one file, `src/data/site.js`
 - **Responsive Layout**: Fully responsive across all devices (desktop, tablet, mobile)
-- **Custom Favicon**: Elegant "M" logo in browser tab
-- **Gallery Showcase**: 4 videos + 8 photos from latest work with interactive playback
+- **Logo**: An "m" that is also two sisters side by side, used in the menu, footer, browser tab and phone icons
+- **Work Showcase**: Brand reels that open with sound, and a wall of labelled product photos
 - **Brand Collaborations**: Display of 10+ trusted brand partnerships
 - **Rate Card**: Professional pricing for 6 content creation services
 - **Contact Form**: Integrated contact form with Web3Forms API
@@ -22,7 +25,7 @@ A modern, elegant portfolio website for Mihikalicious - Melbourne Mum showcasing
 
 ### Prerequisites
 
-- **Node.js**: 18.x or higher
+- **Node.js**: 24.x (set in `.nvmrc`, so `nvm use` picks it up)
 - **npm**: 9.x or higher
 - **Git**: Latest version
 
@@ -72,7 +75,7 @@ npm run preview
 mihikalicious/
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml           # GitHub Actions deployment workflow
+│       └── deploy.yml           # Checks pull requests, publishes main
 ├── public/
 │   ├── .nojekyll               # GitHub Pages configuration
 │   ├── CNAME                   # Custom domain configuration
@@ -80,22 +83,22 @@ mihikalicious/
 ├── src/
 │   ├── assets/
 │   │   └── images/
-│   │       ├── profilepic.jpg  # Hero section profile image
-│   │       ├── aboutme.jpg     # About section image
-│   │       ├── brands/         # Brand logos (10 images)
-│   │       │   ├── skechers.png
-│   │       │   ├── starbucks.png
-│   │       │   ├── superpark.png
-│   │       │   ├── mopa.png
-│   │       │   ├── natpat.png
-│   │       │   ├── bbox.png
-│   │       │   ├── dreambaby.png
-│   │       │   ├── twisted.png
-│   │       │   ├── onlyorganics.png
-│   │       │   └── lego.png
-│   │       └── gallery/        # Gallery media
-│   │           ├── Video1.mp4 - Video4.mp4  # 4 videos
-│   │           └── Photo1.jpg - Photo8.jpg  # 8 photos
+│   │       ├── profilepic.jpg  # Hero photo original (site uses the -800/-1400 .webp copies)
+│   │       ├── aboutme.jpg     # About photo original (site uses the -800/-1400 .webp copies)
+│   │       └── brands/         # Brand logos (10 images)
+│   │           ├── skechers.png
+│   │           ├── starbucks.png
+│   │           ├── superpark.png
+│   │           ├── mopa.png
+│   │           ├── natpat.png
+│   │           ├── bbox.png
+│   │           ├── dreambaby.png
+│   │           ├── twisted.png
+│   │           ├── onlyorganics.png
+│   │           └── lego.png
+│   ├── data/
+│   │   ├── site.js             # All site content, colours and metadata
+│   │   └── derived.js          # Menu, image lookup and links built from site.js
 │   ├── components/
 │   │   ├── Navbar.jsx          # Fixed navigation bar
 │   │   ├── Navbar.css
@@ -116,7 +119,6 @@ mihikalicious/
 │   ├── hooks/
 │   │   └── useAnalytics.js     # Google Analytics integration
 │   ├── App.jsx                 # Main app component
-│   ├── App.css                 # App-level styles
 │   ├── main.jsx                # React entry point
 │   └── index.css               # Global styles & CSS variables
 ├── .env.example                # Environment variables template
@@ -139,7 +141,7 @@ mihikalicious/
 
 ### Styling
 - **CSS3**: Modern CSS with custom properties
-- **Google Fonts**: Bodoni Moda (serif) + Poppins (sans-serif)
+- **Google Fonts**: Familjen Grotesk
 - **Responsive Design**: Mobile-first approach
 
 ### Integrations
@@ -168,21 +170,12 @@ VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 
 **Note**: Environment variables must be prefixed with `VITE_` to be accessible in the application.
 
-### GitHub Secrets
-
-For automated deployment with GitHub Actions, add this secret to your repository:
-
-**Settings → Secrets and variables → Actions → New repository secret**
-
-- `VITE_GA_MEASUREMENT_ID` - Your Google Analytics Measurement ID
-
 ### Vite Configuration
 
 The `vite.config.js` includes:
 - Base path configuration for GitHub Pages
 - Code splitting for optimized loading
 - Build optimization with esbuild
-- Instagram API proxy (for development)
 
 ## 🚀 Deployment
 
@@ -202,7 +195,7 @@ Type: A, Name: @, Value: 185.199.111.153
 ```
 
 **GitHub Pages Settings**:
-1. Go to Settings → Pages
+1. Go to Settings → Pages and set **Source** to **GitHub Actions**
 2. Custom domain: `mihikalicious.co`
 3. Enable "Enforce HTTPS" after DNS verification
 
@@ -210,7 +203,13 @@ See [CUSTOM_DOMAIN_SETUP.md](CUSTOM_DOMAIN_SETUP.md) for detailed instructions.
 
 ### Automatic Deployment
 
-The site automatically deploys to GitHub Pages when you push to the `main` branch via GitHub Actions.
+[deploy.yml](.github/workflows/deploy.yml) runs in these cases:
+
+- **Pull request to `main`**: checks that the site builds. Nothing is published
+- **Push to `main`**: builds and publishes.
+- **By hand**: Actions → Build and deploy → Run workflow
+
+Dependabot opens monthly pull requests for package and action updates.
 
 **Deployment Process**:
 
@@ -241,133 +240,53 @@ npm run preview
 
 ## 📱 Website Sections
 
-### 1. **Hero Section**
-- Split-screen layout with elegant typography
-- Circular profile image (450px) with white border
-- Name: "Mihikalicious" in Bodoni Moda serif
-- Subtitle: "Managed by Pinaki Kashyap"
-- Role: "Family Lifestyle Storyteller ✨"
-- Email: pinaki.kashyap1988@gmail.com
-- Instagram link
+1. **Hero** - headline for brands and a row of looping reels. Clicking one opens the full video with sound
+2. **Brands** - logo grid, ending in a "Your brand next?" link
+3. **Work** - labelled photos, with a link to Instagram
+4. **Why brands work with us** - reasons
+5. **About** - story beside a portrait
+6. **Rates** - services and prices. Choosing one starts the contact message
+7. **Contact** - contact details and a Web3Forms form
+8. **Footer** - copyright, Instagram link and optional creator credit
 
-### 2. **About Section**
-- Personal story about Pinaki, mum of Mihika and Danika
-- Split layout: text on left, image on right
-- Mission statement with border separator
-- Rounded image with subtle overlay effect
-
-### 3. **Gallery Section**
-- 4x3 grid layout (12 items total)
-- 4 videos (Video1-4.mp4) with click-to-play
-- 8 photos (Photo1-8.jpg)
-- Videos play with sound, hide play button when playing
-- Hover effects and smooth transitions
-- "View More on Instagram" CTA button
-
-### 4. **Brands Section**
-- 10 brand collaborations displayed
-- Brands: Skechers, Starbucks, SuperPark, MoPA, NatPat, BBox, Dream Baby, Twisted Ice Creams, Only Organics, Lego Discovery Center
-- 5-column grid on desktop, responsive on mobile
-- Grayscale logos with color on hover
-- White cards with subtle shadows
-
-### 5. **Rate Card Section**
-- 6 service offerings with pricing (AUD)
-  - Post: $100
-  - Reel: $150
-  - Story: $80
-  - Carousel: $120
-  - Unboxing: $120
-  - Bundle: $350
-- 3-column grid layout
-- Icons from React Icons
-- Clean, minimalist card design
-
-### 6. **Contact Section**
-- Split layout: info on left, form on right
-- Contact information (email, Instagram, location)
-- Web3Forms integration for form submissions
-- Success/error status messages
-- Form validation
-
-### 7. **Footer**
-- Copyright © 2026 Mihikalicious
-- "Created by anuragvaidhya.com" credit
-- Instagram follow link
-- Responsive two-line layout
+On landscape screens at least 1000 x 640px, each section fills one screen and scrolling snaps between them. This lives in `src/fit-screen.css`; remove its import from `src/main.jsx` to turn it off.
 
 ## 🎨 Customization
 
-### Color Scheme
+### Using this site for someone else
 
-Edit CSS variables in `src/index.css`:
+1. Edit `src/data/site.js`: name, headline, reels, photos, reasons, story, brands, rates, contact details, colours, page title and analytics ID. An empty `brands` or `rates` list removes that section and its menu link
+2. Replace the photos and logos in `src/assets/images`
+3. Replace the logo (`public/favicon.svg`, also shown in the menu and footer), `public/apple-touch-icon.png`, the three `public/icon-*.png` files and `public/og-image.jpg`
+4. Change the domain in **Settings → Pages → Custom domain**
 
-```css
-:root {
-  --primary-color: #2c2c2c;      /* Dark charcoal for text */
-  --secondary-color: #9b59b6;     /* Mauve accent */
-  --accent-color: #c39bd3;        /* Light mauve */
-  --text-dark: #2c2c2c;           /* Primary text */
-  --text-medium: #555555;         /* Secondary text */
-  --text-light: #888888;          /* Tertiary text */
-  --bg-white: #ffffff;            /* Pure white */
-  --bg-light: #fafafa;            /* Off-white */
-  --bg-cream: #f8f8f8;            /* Cream background */
-  --border-color: #e8e8e8;        /* Subtle borders */
-  --gradient: linear-gradient(135deg, #9b59b6 0%, #667eea 100%);
-}
-```
-
-### Typography
-
-**Headings**: Bodoni Moda (serif) - Elegant, sophisticated  
-**Body Text**: Poppins (sans-serif) - Clean, readable
-
-Update fonts in `index.html` or `src/index.css`
-
-### Content Updates
-
-**Hero Section** (`src/components/Hero.jsx`):
-- Name, subtitle, role, email, Instagram handle
-
-**About Section** (`src/components/About.jsx`):
-- Personal story, mission statement
-
-**Rate Card** (`src/components/RateCard.jsx`):
-- Service names, descriptions, prices
-
-**Brands** (`src/components/Brands.jsx`):
-- Brand names and logo paths
-
-**Contact** (`src/components/Contact.jsx`):
-- Email, Instagram, location
-- Web3Forms access key
-
-**Footer** (`src/components/Footer.jsx`):
-- Copyright year, creator credit
+The font is loaded in `index.html` and assigned in `src/index.css`.
 
 ### Images & Media
 
-**Profile Image**: `src/assets/images/profilepic.jpg`
-- Recommended: 800x800px, square, high quality
+**Profile and About Images**: `src/assets/images/profilepic-*.webp` and `aboutme-*.webp`
+- To replace a photo, export it as WebP at 800px and 1400px wide using the same file names
 
-**About Image**: `src/assets/images/aboutme.jpg`
-- Recommended: 1200x800px, landscape
+**Reels**: `src/assets/images/work/`, three files per reel. With [ffmpeg](https://ffmpeg.org) and a vertical video:
+```bash
+# Full video, opened on click
+ffmpeg -i source.mp4 -vf scale=540:-2 -c:v libx264 -crf 28 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart name.mp4
+# Silent 7 second loop starting at 14s
+ffmpeg -ss 14 -t 7 -i source.mp4 -an -vf "scale=400:-2,fps=24" -c:v libx264 -crf 30 -pix_fmt yuv420p -movflags +faststart name-preview.mp4
+# First frame of the loop
+ffmpeg -i name-preview.mp4 -frames:v 1 -q:v 5 name-poster.jpg
+```
 
-**Gallery Videos**: `src/assets/images/gallery/Video1-4.mp4`
-- Format: MP4, H.264 codec
-- Recommended: 1080x1920px (vertical) or 1920x1080px (horizontal)
+**Work Photos**: `src/assets/images/work/*.webp`, listed under `photos` in `src/data/site.js`. `size: 'large'` or `'tall'` makes a tile bigger; the grid has no gaps when the tiles add up to a multiple of 4 (large counts as 4, tall as 2)
 
-**Gallery Photos**: `src/assets/images/gallery/Photo1-8.jpg`
-- Format: JPG or PNG
-- Recommended: 1080x1080px, square
+**Link Preview Image**: `public/og-image.jpg` (1200x630px)
 
 **Brand Logos**: `src/assets/images/brands/*.png`
-- Format: PNG with transparent background
+- Format: PNG. If the file has a coloured background, set the matching `tile` colour in `src/data/site.js`
 - Recommended: 400x400px, square
 
 **Favicon**: `public/favicon.svg`
-- Current: Gradient circle with "M" letter
+- Current: The logo mark. Files for other uses, such as social profiles, are in `brand/`
 - Customize the SVG to change colors or letter
 
 ## 📊 Analytics & Tracking
@@ -531,7 +450,7 @@ This project is private and proprietary.
 - [React](https://react.dev/) - UI library
 - [Vite](https://vitejs.dev/) - Build tool
 - [React Icons](https://react-icons.github.io/react-icons/) - Icon library
-- [Google Fonts](https://fonts.google.com/) - Bodoni Moda & Poppins
+- [Google Fonts](https://fonts.google.com/) - Familjen Grotesk
 - [Web3Forms](https://web3forms.com/) - Contact form API
 - [Google Analytics](https://analytics.google.com/) - Analytics platform
 - [GitHub Pages](https://pages.github.com/) - Hosting platform
