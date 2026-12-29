@@ -125,8 +125,8 @@ mihikalicious/
 ## 🛠️ Tech Stack
 
 ### Frontend
-- **React**: 18.2.0 - UI library
-- **Vite**: 4.5.0 - Build tool & dev server
+- **React**: 19 - UI library
+- **Vite**: 8 - Build tool & dev server
 - **React Icons**: 4.12.0 - Icon library
 
 ### Styling
@@ -158,7 +158,7 @@ Everything is set in `src/data/site.js`, including the Google Analytics ID (`met
 The `vite.config.js` includes:
 - Base path configuration for GitHub Pages
 - Code splitting for optimized loading
-- Build optimization with esbuild
+- Filling in `index.html` and the phone icon manifest from `src/data/site.js`
 
 ## 🚀 Deployment
 
