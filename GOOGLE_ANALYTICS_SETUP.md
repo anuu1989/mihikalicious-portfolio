@@ -17,21 +17,23 @@ Your Google Analytics 4 is now configured with:
 
 ### Custom Events
 1. **External Link Clicks**
-   - Instagram profile clicks
-   - Creator website clicks
-   
+   - Instagram links in Work and Contact
+
 2. **Form Submissions**
    - Contact form submissions
    - Success/failure status
 
-3. **User Interactions**
-   - Navigation clicks
-   - CTA button clicks
-   - Video plays in gallery
+3. **Reels**
+   - Opening a full reel, with the brand name
 
 ## 🔧 Implementation Details
 
-### 1. HTML Integration (index.html)
+### 1. Measurement ID (src/data/site.js)
+Set `googleAnalyticsId` under `meta`. An empty value (`''`) turns analytics off.
+No environment variable or GitHub secret is needed.
+
+### 2. Script (vite.config.js)
+The build adds this to the page, using that ID:
 ```html
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBBKJ8XYRJ"></script>
 <script>
@@ -44,15 +46,9 @@ Your Google Analytics 4 is now configured with:
 </script>
 ```
 
-### 2. React Hook (src/hooks/useAnalytics.js)
-- Tracks page views on component mount
+### 3. Event Helpers (src/hooks/useAnalytics.js)
 - Provides helper functions for custom events
-- Integrates with all components
-
-### 3. Environment Variables
-- `.env`: Local development
-- `.env.production`: Production build
-- GitHub Secret: `VITE_GA_MEASUREMENT_ID`
+- Page views are sent by the script above, not by this file
 
 ## 🚀 Testing Analytics
 
@@ -117,18 +113,23 @@ Your Google Analytics 4 is now configured with:
 
 ### Section Views
 ```javascript
-trackSectionView('hero')
-trackSectionView('about')
-trackSectionView('gallery')
+trackSectionView('home')
 trackSectionView('brands')
+trackSectionView('gallery') // Work
+trackSectionView('about')
 trackSectionView('rates')
 trackSectionView('contact')
 ```
 
 ### External Links
 ```javascript
-trackExternalLink('https://instagram.com/mihikalicious/', 'Instagram Link')
-trackExternalLink('https://anuragvaidhya.com', 'Creator Website')
+trackExternalLink('https://www.instagram.com/mihikalicious/', 'Instagram Link - Gallery')
+trackExternalLink('https://www.instagram.com/mihikalicious/', 'Instagram Link - Contact')
+```
+
+### Reels
+```javascript
+trackEvent('reel_open', { brand: 'Skechers' })
 ```
 
 ### Form Submissions
@@ -142,7 +143,7 @@ trackFormSubmit('contact_form', false) // Failure
 ### Analytics Not Showing Data?
 
 1. **Check Measurement ID**
-   - Verify `G-GBBKJ8XYRJ` is correct
+   - Verify `googleAnalyticsId` in `src/data/site.js` is `G-GBBKJ8XYRJ`
    - Check it matches your GA4 property
 
 2. **Check Browser Console**
@@ -216,11 +217,10 @@ GA4 automatically tracks:
 ## ✅ Setup Checklist
 
 - [x] Measurement ID created: `G-GBBKJ8XYRJ`
-- [x] gtag.js script added to index.html
+- [x] gtag.js script added at build time
 - [x] Analytics hook implemented
 - [x] Custom events configured
-- [x] Environment variables set
-- [x] GitHub Secret added
+- [x] ID set in `src/data/site.js`
 - [ ] Test in production
 - [ ] Verify Real-Time data
 - [ ] Set up custom reports

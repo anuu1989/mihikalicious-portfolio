@@ -13,7 +13,7 @@ A modern, elegant portfolio website for Mihikalicious - Melbourne Mum showcasing
 - **Responsive Layout**: Fully responsive across all devices (desktop, tablet, mobile)
 - **Logo**: An "m" that is also two sisters side by side, used in the menu, footer, browser tab and phone icons
 - **Work Showcase**: Brand reels that open with sound, and a wall of labelled product photos
-- **Brand Collaborations**: Display of 10+ trusted brand partnerships
+- **Brand Collaborations**: Logo grid of brand partnerships
 - **Rate Card**: Professional pricing for 6 content creation services
 - **Contact Form**: Integrated contact form with Web3Forms API
 - **Google Analytics**: Track visitor engagement and conversions
@@ -42,29 +42,19 @@ cd mihikalicious
 npm install
 ```
 
-3. **Set up environment variables** (optional):
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and add your Google Analytics Measurement ID:
-```env
-VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
-```
-
-4. **Start development server**:
+3. **Start development server**:
 ```bash
 npm run dev
 ```
 
 The website will be available at `http://localhost:5173`
 
-5. **Build for production**:
+4. **Build for production**:
 ```bash
 npm run build
 ```
 
-6. **Preview production build**:
+5. **Preview production build**:
 ```bash
 npm run preview
 ```
@@ -74,42 +64,40 @@ npm run preview
 ```
 mihikalicious/
 ├── .github/
+│   ├── dependabot.yml          # Monthly package and action updates
 │   └── workflows/
-│       └── deploy.yml           # Checks pull requests, publishes main
+│       └── deploy.yml          # Checks pull requests, publishes main
+├── brand/                      # Logo files for social profiles and documents
 ├── public/
 │   ├── .nojekyll               # GitHub Pages configuration
 │   ├── CNAME                   # Custom domain configuration
-│   └── favicon.svg             # Custom favicon (M logo)
+│   ├── favicon.svg             # Logo mark, also used in the menu and footer
+│   ├── icon-*.png              # Phone icons, with apple-touch-icon.png
+│   └── og-image.jpg            # Image shown when the site is shared
 ├── src/
 │   ├── assets/
 │   │   └── images/
 │   │       ├── profilepic.jpg  # Hero photo original (site uses the -800/-1400 .webp copies)
 │   │       ├── aboutme.jpg     # About photo original (site uses the -800/-1400 .webp copies)
-│   │       └── brands/         # Brand logos (10 images)
-│   │           ├── skechers.png
-│   │           ├── starbucks.png
-│   │           ├── superpark.png
-│   │           ├── mopa.png
-│   │           ├── natpat.png
-│   │           ├── bbox.png
-│   │           ├── dreambaby.png
-│   │           ├── twisted.png
-│   │           ├── onlyorganics.png
-│   │           └── lego.png
+│   │       ├── brands/         # Brand logos
+│   │       └── work/           # Reels and photos
 │   ├── data/
 │   │   ├── site.js             # All site content, colours and metadata
 │   │   └── derived.js          # Menu, image lookup and links built from site.js
 │   ├── components/
 │   │   ├── Navbar.jsx          # Fixed navigation bar
 │   │   ├── Navbar.css
-│   │   ├── Hero.jsx            # Landing section with profile
+│   │   ├── Hero.jsx            # Opening section with reels
 │   │   ├── Hero.css
 │   │   ├── About.jsx           # About me section
 │   │   ├── About.css
-│   │   ├── Gallery.jsx         # Video & photo gallery
+│   │   ├── Gallery.jsx         # Photo wall
 │   │   ├── Gallery.css
 │   │   ├── Brands.jsx          # Brand collaborations
 │   │   ├── Brands.css
+│   │   ├── Reasons.jsx         # Why brands work with us
+│   │   ├── Reasons.css
+│   │   ├── Photo.jsx           # Image in two sizes
 │   │   ├── RateCard.jsx        # Pricing information
 │   │   ├── RateCard.css
 │   │   ├── Contact.jsx         # Contact form
@@ -120,11 +108,13 @@ mihikalicious/
 │   │   └── useAnalytics.js     # Google Analytics integration
 │   ├── App.jsx                 # Main app component
 │   ├── main.jsx                # React entry point
-│   └── index.css               # Global styles & CSS variables
-├── .env.example                # Environment variables template
-├── .env.production             # Production environment config
+│   ├── index.css               # Global styles & CSS variables
+│   └── fit-screen.css          # One section per screen on desktop
 ├── .gitignore                  # Git ignore rules
+├── .nvmrc                      # Node version
 ├── CUSTOM_DOMAIN_SETUP.md      # Custom domain setup guide
+├── DEPLOYMENT_READY.md         # Deployment checklist
+├── GOOGLE_ANALYTICS_SETUP.md   # Analytics guide
 ├── eslint.config.js            # ESLint configuration
 ├── index.html                  # HTML template
 ├── package.json                # Dependencies & scripts
@@ -159,16 +149,9 @@ mihikalicious/
 
 ## 📝 Configuration
 
-### Environment Variables
+### Site Content and Settings
 
-Create a `.env` file in the root directory:
-
-```env
-# Google Analytics 4 (optional)
-VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
-```
-
-**Note**: Environment variables must be prefixed with `VITE_` to be accessible in the application.
+Everything is set in `src/data/site.js`, including the Google Analytics ID (`meta.googleAnalyticsId`). The site needs no environment variables or GitHub secrets.
 
 ### Vite Configuration
 
@@ -298,14 +281,15 @@ The site includes comprehensive GA4 tracking via `src/hooks/useAnalytics.js`.
 **Events Tracked**:
 - **Page Views**: Automatic on load
 - **Section Views**: When user scrolls to each section
-- **External Links**: Instagram, creator website clicks
+- **Reels**: When someone opens a full reel, with the brand name
+- **External Links**: Instagram clicks in Work and Contact
 - **Form Submissions**: Contact form success/failure
 - **User Engagement**: Time on page, scroll depth
 
 **Setup**:
 1. Create a GA4 property at [analytics.google.com](https://analytics.google.com)
 2. Get your Measurement ID (format: G-XXXXXXXXXX)
-3. Add to `.env` file or GitHub Secrets
+3. Set it as `googleAnalyticsId` under `meta` in `src/data/site.js`. An empty value (`''`) turns analytics off
 4. Analytics will automatically initialize on page load
 
 **Custom Events**:
@@ -367,7 +351,7 @@ npm run lint
 
 **Issue**: Videos not playing
 - **Solution**: Ensure videos are in MP4 format with H.264 codec
-- Check file paths in `Gallery.jsx`
+- Check the `reels` file names in `src/data/site.js`
 
 **Issue**: Images not loading
 - **Solution**: Verify image paths are correct
@@ -385,7 +369,7 @@ npm run lint
 - Clear browser cache
 
 **Issue**: Analytics not tracking
-- **Solution**: Verify `VITE_GA_MEASUREMENT_ID` is set
+- **Solution**: Verify `googleAnalyticsId` in `src/data/site.js`
 - Check browser console for GA errors
 - Ensure ad blockers are disabled for testing
 

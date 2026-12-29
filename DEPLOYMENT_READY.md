@@ -11,16 +11,14 @@
 
 ### 2. Google Analytics
 - ✅ Measurement ID: **G-GBBKJ8XYRJ**
-- ✅ gtag.js script added to index.html
+- ✅ gtag.js script added to the page at build time
 - ✅ Analytics hook implemented
 - ✅ Custom events configured
-- ✅ Environment variables set
+- ✅ ID set in `src/data/site.js`
 
-### 3. Image Paths Fixed
-- ✅ Hero profile picture using import
-- ✅ All 10 brand logos using imports
-- ✅ About section image using import
-- ✅ Gallery photos and videos using imports
+### 3. Images and Videos
+- ✅ Reels, photos and brand logos are listed in `src/data/site.js`
+- ✅ The build fails if a listed file is missing
 
 ### 4. Repository Cleaned
 - ✅ Removed server folder
@@ -29,16 +27,9 @@
 - ✅ Removed .vite cache
 - ✅ Updated .gitignore
 
-## 📋 GitHub Secrets Required
+## 📋 GitHub Secrets
 
-Add this secret to your GitHub repository:
-
-**Settings → Secrets and variables → Actions → New repository secret**
-
-```
-Name: VITE_GA_MEASUREMENT_ID
-Value: G-GBBKJ8XYRJ
-```
+None are needed.
 
 ## 🌐 DNS Configuration Required
 
@@ -53,34 +44,24 @@ Type: A, Name: @, Value: 185.199.111.153
 
 ## 🚀 Deployment Steps
 
-### 1. Commit All Changes
-```bash
-git add .
-git commit -m "Configure custom domain and Google Analytics"
-git push origin main
-```
-
-### 2. Add GitHub Secret
-1. Go to repository **Settings** → **Secrets and variables** → **Actions**
-2. Click **New repository secret**
-3. Name: `VITE_GA_MEASUREMENT_ID`
-4. Value: `G-GBBKJ8XYRJ`
-5. Click **Add secret**
-
-### 3. Configure DNS
+### 1. Configure DNS
 1. Log in to your domain registrar
 2. Add the 4 A records listed above
 3. Wait for DNS propagation (24-48 hours)
 
-### 4. Enable GitHub Pages
+### 2. Set Up GitHub Pages
 1. Go to repository **Settings** → **Pages**
 2. Source: GitHub Actions
 3. Custom domain: `mihikalicious.co`
 4. Click **Save**
 5. Wait for DNS check
 6. Enable **Enforce HTTPS**
+7. In **Settings** → **Environments** → **github-pages**, make sure `main` is allowed to deploy
 
-### 5. Verify Deployment
+### 3. Publish
+Merge a pull request into `main`. GitHub Actions builds and publishes the site.
+
+### 4. Verify Deployment
 - ✅ Visit https://mihikalicious.co
 - ✅ Check all images load
 - ✅ Test contact form
@@ -89,11 +70,11 @@ git push origin main
 ## 📊 Post-Deployment Testing
 
 ### Functionality Tests
-- [ ] Profile picture shows in Hero section
-- [ ] All 10 brand logos display
-- [ ] About me image loads
-- [ ] Gallery photos load (8 images)
-- [ ] Gallery videos play (4 videos)
+- [ ] Reels play on the opening screen, and open with sound when clicked
+- [ ] All brand logos display
+- [ ] Work photos load
+- [ ] About photo loads
+- [ ] Choosing a rate fills in the contact message
 - [ ] Contact form submits successfully
 - [ ] Navigation works smoothly
 - [ ] All sections scroll correctly

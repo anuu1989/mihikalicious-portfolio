@@ -93,9 +93,9 @@ After DNS propagation (24-48 hours):
 
 - [ ] `http://mihikalicious.co` redirects to `https://mihikalicious.co`
 - [ ] `https://mihikalicious.co` loads the website
-- [ ] Profile picture shows in Hero section
+- [ ] Reels play on the opening screen
 - [ ] All brand logos display correctly
-- [ ] Gallery images and videos load
+- [ ] Work photos load
 - [ ] SSL certificate is active (padlock icon in browser)
 - [ ] Social media preview works (test on Facebook/Twitter)
 
