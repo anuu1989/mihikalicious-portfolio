@@ -1,57 +1,57 @@
 import { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Reasons from './components/Reasons'
 import About from './components/About'
 import Gallery from './components/Gallery'
 import Brands from './components/Brands'
 import RateCard from './components/RateCard'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import { useAnalytics, trackSectionView } from './hooks/useAnalytics'
-import './App.css'
+import site from './data/site'
+import { sections } from './data/derived'
+import { trackSectionView } from './hooks/useAnalytics'
 
 function App() {
   const [activeSection, setActiveSection] = useState('home')
-  
-  // Initialize Google Analytics
-  useAnalytics()
+  const [enquiry, setEnquiry] = useState(null)
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['home', 'about', 'gallery', 'brands', 'rates', 'contact']
-      const scrollPosition = window.scrollY + 100
+    // A section is active while it crosses a thin band in the upper part of the screen
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.find((e) => e.isIntersecting)
+        if (entry) setActiveSection(entry.target.id)
+      },
+      { rootMargin: '-30% 0px -69% 0px' }
+    )
+    sections.forEach(({ id }) => {
+      const element = document.getElementById(id)
+      if (element) observer.observe(element)
+    })
+    return () => observer.disconnect()
+  }, [])
 
-      for (const section of sections) {
-        const element = document.getElementById(section)
-        if (element) {
-          const { offsetTop, offsetHeight } = element
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            if (activeSection !== section) {
-              setActiveSection(section)
-              // Track section view
-              trackSectionView(section)
-            }
-            break
-          }
-        }
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+  useEffect(() => {
+    trackSectionView(activeSection)
   }, [activeSection])
 
   return (
-    <div className="app">
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <Navbar activeSection={activeSection} />
-      <Hero />
-      <About />
-      <Gallery />
-      <Brands />
-      <RateCard />
-      <Contact />
+      <main id="main">
+        <Hero />
+        {site.brands.length > 0 && <Brands />}
+        <Gallery />
+        <Reasons />
+        <About />
+        {/* A new object each time, so choosing the same service twice still registers */}
+        {site.rates.length > 0 && <RateCard onEnquire={(service) => setEnquiry({ service })} />}
+        <Contact enquiry={enquiry} />
+      </main>
       <Footer />
-    </div>
+    </>
   )
 }
 

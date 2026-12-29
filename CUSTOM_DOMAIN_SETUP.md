@@ -11,8 +11,8 @@
 - ✅ This file tells GitHub Pages to use your custom domain
 
 ### 3. GitHub Actions Workflow
-- ✅ Updated `.github/workflows/deploy.yml` to include `cname: mihikalicious.co`
-- ✅ This ensures the CNAME file is preserved during deployment
+- ✅ `.github/workflows/deploy.yml` publishes straight to GitHub Pages
+- ✅ The domain comes from **Settings → Pages → Custom domain**
 
 ### 4. Meta Tags
 - ✅ Updated Open Graph and Twitter Card URLs to use `https://mihikalicious.co/`
@@ -93,9 +93,9 @@ After DNS propagation (24-48 hours):
 
 - [ ] `http://mihikalicious.co` redirects to `https://mihikalicious.co`
 - [ ] `https://mihikalicious.co` loads the website
-- [ ] Profile picture shows in Hero section
+- [ ] Reels play on the opening screen
 - [ ] All brand logos display correctly
-- [ ] Gallery images and videos load
+- [ ] Work photos load
 - [ ] SSL certificate is active (padlock icon in browser)
 - [ ] Social media preview works (test on Facebook/Twitter)
 
@@ -118,7 +118,7 @@ After DNS propagation (24-48 hours):
 - Verify the build completed successfully in GitHub Actions
 
 ### 404 errors?
-- Verify CNAME file exists in the `gh-pages` branch
+- Check that Settings → Pages → Source is set to **GitHub Actions**
 - Check GitHub Pages settings show the correct custom domain
 - Ensure DNS A records are pointing to correct GitHub IPs
 

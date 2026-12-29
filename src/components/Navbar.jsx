@@ -1,44 +1,50 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import site from '../data/site'
+import { sections } from '../data/derived'
 import './Navbar.css'
 
 const Navbar = ({ activeSection }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-      setMobileMenuOpen(false)
-    }
-  }
+  useEffect(() => {
+    if (!menuOpen) return
+    const closeOnEscape = (e) => e.key === 'Escape' && setMenuOpen(false)
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [menuOpen])
 
   return (
-    <nav className="navbar">
-      <div className="container">
-        <div className="logo">@mihikalicious</div>
-        <ul className={`nav-links ${mobileMenuOpen ? 'active' : ''}`}>
-          {['home', 'about', 'gallery', 'brands', 'rates', 'contact'].map((section) => (
-            <li key={section}>
-              <button
-                className={`nav-link ${activeSection === section ? 'active' : ''}`}
-                onClick={() => scrollToSection(section)}
+    <header className="navbar">
+      <nav className="wrap navbar-inner" aria-label="Main">
+        <a className="navbar-logo" href="#home" onClick={() => setMenuOpen(false)}>
+          <img src="/favicon.svg" alt="" width="40" height="40" />
+          {site.name}
+        </a>
+        <button
+          type="button"
+          className="navbar-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="nav-links"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? 'Close' : 'Menu'}
+        </button>
+        <ul id="nav-links" className={`navbar-links ${menuOpen ? 'is-open' : ''}`}>
+          {sections.map(({ id, label }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className="navbar-link"
+                aria-current={activeSection === id ? 'location' : undefined}
+                onClick={() => setMenuOpen(false)}
               >
-                {section.charAt(0).toUpperCase() + section.slice(1)}
-              </button>
+                {label}
+              </a>
             </li>
           ))}
         </ul>
-        <button
-          className="mobile-menu-toggle"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </nav>
+      </nav>
+    </header>
   )
 }
 

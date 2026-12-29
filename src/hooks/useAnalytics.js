@@ -1,17 +1,4 @@
-import { useEffect } from 'react';
-
-// Google Analytics tracking hook
-export const useAnalytics = () => {
-  useEffect(() => {
-    // Track page view on mount
-    if (window.gtag) {
-      window.gtag('event', 'page_view', {
-        page_path: window.location.pathname + window.location.search,
-        page_title: document.title,
-      });
-    }
-  }, []);
-};
+// Page views are sent by the gtag config call in index.html
 
 // Track custom events
 export const trackEvent = (eventName, eventParams = {}) => {
